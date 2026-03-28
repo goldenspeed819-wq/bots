@@ -47,11 +47,15 @@ if (!TOKEN || !CLIENT_ID || !GUILD_ID || !STAFF_ROLE_ID || !APPROVAL_CHANNEL_ID)
 // =========================
 // BANCO SQLITE
 // =========================
-const db = new sqlite3.Database("./database.sqlite", (err) => {
+const path = require("path");
+
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, "database.sqlite");
+
+const db = new sqlite3.Database(DB_PATH, (err) => {
   if (err) {
     console.error("❌ Erro ao abrir banco:", err.message);
   } else {
-    console.log("✅ Banco SQLite conectado.");
+    console.log("✅ Banco SQLite conectado em:", DB_PATH);
   }
 });
 
